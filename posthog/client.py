@@ -199,7 +199,6 @@ class Client(object):
         require("properties", properties, dict)
 
         require("url", url, string_types)
-        properties["$current_url"] = url
 
         msg = {
             "event": "$pageview",
