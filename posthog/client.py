@@ -24,7 +24,7 @@ ID_TYPES = (numbers.Number, string_types, UUID)
 __LONG_SCALE__ = float(0xFFFFFFFFFFFFFFF)
 
 
-class Client(object):
+class Client():
     """Create a new PostHog client."""
 
     log = logging.getLogger("posthog")
