@@ -191,27 +191,6 @@ class Client(object):
 
         return self._enqueue(msg)
 
-    def page(self, distinct_id=None, url=None, properties=None, context=None, timestamp=None, message_id=None):
-        properties = properties or {}
-        context = context or {}
-
-        require("distinct_id", distinct_id, ID_TYPES)
-        require("properties", properties, dict)
-
-        require("url", url, string_types)
-        properties["$current_url"] = url
-
-        msg = {
-            "event": "$pageview",
-            "properties": properties,
-            "timestamp": timestamp,
-            "context": context,
-            "distinct_id": distinct_id,
-            "messageId": message_id,
-        }
-
-        return self._enqueue(msg)
-
     def _enqueue(self, msg):
         """Push a new `msg` onto the queue, return `(success, msg)`"""
         timestamp = msg["timestamp"]
