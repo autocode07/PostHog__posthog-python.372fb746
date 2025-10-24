@@ -288,15 +288,7 @@ class Client(object):
         try:
             self.feature_flags = get(self.personal_api_key, "/api/feature_flag/", self.host)["results"]
         except APIError as e:
-            if e.status == 401:
-                raise APIError(
-                    status=401,
-                    message="You are using a write-only key with feature flags. "
-                    "To use feature flags, please set a personal_api_key "
-                    "More information: https://posthog.com/docs/api/overview",
-                )
-            else:
-                raise APIError(status=e.status, message=e.message)
+            pass
         except Exception as e:
             self.log.warning(
                 "[FEATURE FLAGS] Fetching feature flags failed with following error. We will retry in %s seconds."
