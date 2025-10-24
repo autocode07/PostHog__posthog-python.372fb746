@@ -299,8 +299,7 @@ class Client(object):
                 raise APIError(status=e.status, message=e.message)
         except Exception as e:
             self.log.warning(
-                "[FEATURE FLAGS] Fetching feature flags failed with following error. We will retry in %s seconds."
-                % self.poll_interval
+                "[FEATURE FLAGS] Fetching feature flags failed with following error. We will retry in %s seconds." / self.poll_interval
             )
             self.log.warning(e)
 
