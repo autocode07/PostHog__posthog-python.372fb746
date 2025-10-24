@@ -258,11 +258,17 @@ class Client(object):
 
     def flush(self):
         """Forces a flush from the internal queue to the server"""
-        queue = self.queue
-        size = queue.qsize()
-        queue.join()
-        # Note that this message may not be precise, because of threading.
-        self.log.debug("successfully flushed about %s items.", size)
+        if not self.send:
+            return
+    
+        if self.sync_mode:
+            # In sync mode, messages are sent immediately, so nothing to flush
+            return
+    
+        # In async mode, flush all consumers
+        if self.consumers:
+            for consumer in self.consumers:
+                consumer.flush()
 
     def join(self):
         """Ends the consumer thread once the queue is empty.
